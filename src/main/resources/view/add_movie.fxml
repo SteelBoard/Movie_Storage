@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="store.moviestorage.controller.AddMovieController"
+            stylesheets="@/styles/movie-storage.css" styleClass="add-movie-dialog">
+
+    <top>
+        <VBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets left="40.0" right="40.0" top="20.0"/>
+            </padding>
+            <Label styleClass="dialog-title" text="➕ Добавить новый фильм"/>
+            <Separator styleClass="dialog-separator" VBox.vgrow="NEVER"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="form-scroll">
+            <VBox fx:id="formContainer" spacing="20.0" styleClass="form-container">
+                <padding>
+                    <Insets bottom="20.0" left="40.0" right="40.0" top="20.0"/>
+                </padding>
+
+                <!-- Название (макс 100 символов) -->
+                <VBox styleClass="form-group">
+                    <Label styleClass="form-label" text="Название фильма *" />
+                    <TextField fx:id="titleField" promptText="Введите название (макс. 100 символов)"
+                               styleClass="form-input"/>
+                </VBox>
+
+                <!-- Описание -->
+                <VBox styleClass="form-group">
+                    <Label styleClass="form-label" text="Описание"/>
+                    <TextArea fx:id="descriptionField" promptText="Введите краткое описание фильма (макс. 500 символов)"
+                              styleClass="form-textarea"
+                              prefRowCount="4" wrapText="true"/>
+                </VBox>
+
+                <HBox spacing="20.0">
+                    <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Год выпуска (1900-2026) *"/>
+                        <Spinner fx:id="releaseYearSpinner" styleClass="form-combo">
+                        </Spinner>
+                    </VBox>
+
+                    <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Рейтинг IMDb (0.0-10.0)"/>
+                        <Spinner fx:id="ratingSpinner" styleClass="form-combo">
+                        </Spinner>
+                    </VBox>
+                </HBox>
+
+                <!-- Рейтинги -->
+                <HBox spacing="20.0">
+                    <!-- Ваш рейтинг (ComboBox 1-10) -->
+                    <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Ваш рейтинг (1-10) *"/>
+                        <Spinner fx:id="personalRatingSpinner" styleClass="form-combo">
+                        </Spinner>
+                    </VBox>
+
+                    <!-- Статус -->
+                    <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Статус *"/>
+                        <ComboBox fx:id="statusComboBox" styleClass="form-combo">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="PLANED"/>
+                                    <String fx:value="IN_PROCESS"/>
+                                    <String fx:value="FINISHED"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Кнопки -->
+                <HBox alignment="CENTER_RIGHT" spacing="15.0" VBox.vgrow="NEVER">
+                    <padding>
+                        <Insets bottom="20.0"/>
+                    </padding>
+                    <Button mnemonicParsing="false" onAction="#handleCancel"
+                            styleClass="btn-secondary" text="❌ Отмена"/>
+                    <Button mnemonicParsing="false" onAction="#handleSave"
+                            styleClass="btn-primary" text="💾 Сохранить"/>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

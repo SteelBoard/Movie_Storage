@@ -1,0 +1,277 @@
+/* Глобальные стили */
+.root, .main-window {
+    -fx-background-color: #121212;
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+/* Toolbar */
+.toolbar {
+    -fx-background-color: #1e1e1e;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8, 0, 0, 2);
+}
+
+/* КНОПКИ - ВЕРНУЛИ ЦВЕТА */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #e50914, #b20710);
+    -fx-text-fill: white !important;
+    -fx-background-radius: 25px;
+    -fx-padding: 12px 24px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(three-pass-box, rgba(229,9,20,0.4), 8, 0, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #ff1a22, #d81115);
+    -fx-text-fill: white !important;
+}
+
+.btn-export {
+    -fx-background-color: linear-gradient(to right, #4caf50, #45a049);
+    -fx-text-fill: white !important;
+    -fx-background-radius: 25px;
+    -fx-padding: 12px 24px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.btn-export:hover {
+    -fx-background-color: linear-gradient(to right, #66bb6a, #4caf50);
+    -fx-text-fill: white !important;
+}
+
+/* SplitMenuButton */
+.split-menu-button {
+    -fx-background-color: #2d2d2d;
+    -fx-background-radius: 25px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 4, 0, 0, 1);
+}
+
+.split-menu-button:hover {
+    -fx-background-color: #3a3a3a;
+}
+
+.split-menu-button .arrow-button {
+    -fx-background-color: inherit;
+    -fx-background-radius: 0 25px 25px 0;
+    -fx-padding: 12px 12px 12px 8px;
+}
+
+.split-menu-button .label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: white !important;
+    -fx-padding: 12px 20px 12px 20px;
+}
+
+/* Меню */
+.menu, .context-menu {
+    -fx-background-color: #2d2d2d;
+    -fx-background-radius: 8px;
+    -fx-border-color: #404040;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 12, 0, 0, 4);
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0e0;
+    -fx-padding: 12px 24px;
+}
+
+.menu-item:hover {
+    -fx-background-color: #3a3a3a;
+    -fx-text-fill: white;
+}
+
+/* Поиск */
+.search-field {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #666;
+    -fx-background-radius: 25px;
+    -fx-padding: 15px 25px;
+    -fx-font-size: 14px;
+}
+
+/* ТАБЛИЦА - БЕЗ ГРАНИЦ */
+.table-view {
+    -fx-base: #1e1e1e;
+    -fx-control-inner-background: #1e1e1e;
+    -fx-background-color: #1e1e1e;
+    -fx-border-width: 0;
+    -fx-table-header-border-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-selection-bar: #3a1a1a;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #2d2d2d;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 16px 12px 16px 16px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+}
+
+.table-view .filler {
+    -fx-background-color: #2d2d2d;
+    -fx-border-width: 0;
+}
+
+.table-row-cell {
+    -fx-background-color: #1e1e1e;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #212121;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #2a2a2a;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3a1a1a;
+}
+
+.table-cell {
+    -fx-padding: 14px 12px;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-width: 0;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: #121212;
+    -fx-border-width: 0;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: #1e1e1e;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #2d2d2d;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #4a4a4a;
+}
+
+/* Status bar */
+.status-bar {
+    -fx-background-color: #1e1e1e;
+    -fx-background-radius: 8px;
+}
+
+.status-text {
+    -fx-text-fill: #b3b3b3;
+    -fx-font-size: 13px;
+}
+
+/* ПЕРЕКРЫВАЕМ СИСТЕМНЫЕ СТИЛИ */
+.button {
+    -fx-text-fill: inherit;
+}
+
+.label {
+    -fx-text-fill: inherit;
+}
+
+/* Диалог добавления фильма */
+.add-movie-dialog {
+    -fx-background-color: #121212;
+}
+
+.dialog-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 4, 0, 0, 2);
+}
+
+.dialog-separator {
+    -fx-background-color: #404040;
+    -fx-pref-height: 1px;
+}
+
+/* Форма */
+.form-scroll {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.form-container {
+    -fx-spacing: 20px;
+}
+
+.form-group {
+    -fx-spacing: 8px;
+}
+
+.form-label {
+    -fx-text-fill: #b3b3b3;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.form-input {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #666;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 14px 16px;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 4, 0, 0, 1);
+}
+
+.form-input:focused {
+    -fx-background-color: #3a3a3a;
+    -fx-effect: dropshadow(three-pass-box, rgba(229,9,20,0.4), 8, 0, 0, 2);
+}
+
+.form-number {
+    -fx-pref-width: 120px;
+}
+
+.form-combo {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #666;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 14px 16px;
+    -fx-font-size: 14px;
+}
+
+.form-combo .list-cell {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: white;
+    -fx-padding: 12px 16px;
+}
+
+.form-combo .list-cell:hover {
+    -fx-background-color: #3a3a3a;
+}
+
+.btn-secondary {
+    -fx-background-color: #404040;
+    -fx-text-fill: white;
+    -fx-background-radius: 25px;
+    -fx-padding: 12px 24px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #505050;
+}

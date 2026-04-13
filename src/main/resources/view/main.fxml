@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="store.moviestorage.controller.MainController"
+      stylesheets="@/styles/movie-storage.css" spacing="10" styleClass="main-window">
+
+    <!-- Toolbar -->
+    <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="toolbar">
+        <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="15.0"/>
+        </padding>
+        <Button mnemonicParsing="false" onAction="#handleAddMovie"
+                styleClass="btn-primary" text="➕ Добавить фильм"/>
+
+        <TextField fx:id="searchField" onAction="#handleSearch"
+                   promptText="🔍 Найти по названию..." styleClass="search-field"
+                   HBox.hgrow="ALWAYS">
+            <HBox.margin>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+            </HBox.margin>
+        </TextField>
+
+        <SplitMenuButton mnemonicParsing="false"
+                         styleClass="split-menu-button" text="🎛 Фильтры">
+            <items>
+                <MenuItem mnemonicParsing="false" text="Статус: Завершено"/>
+                <MenuItem mnemonicParsing="false" text="Год: 2020-2026"/>
+                <MenuItem mnemonicParsing="false" text="Рейтинг &gt; 8.0"/>
+                <SeparatorMenuItem/>
+                <MenuItem mnemonicParsing="false" onAction="#clearFilters" text="Очистить фильтры"/>
+            </items>
+        </SplitMenuButton>
+
+        <Button mnemonicParsing="false" onAction="#handleExport"
+                styleClass="btn-export" text="📤 Экспорт TXT"/>
+    </HBox>
+
+    <!-- Movies Table -->
+    <ScrollPane fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="table-scroll">
+        <TableView fx:id="moviesTable" styleClass="movies-table">
+            <columns>
+                <TableColumn fx:id="titleColumn" minWidth="250.0" prefWidth="300.0" text="Название" />
+                <TableColumn fx:id="yearColumn" minWidth="80.0" prefWidth="90.0" text="Год" />
+                <TableColumn fx:id="ratingColumn" minWidth="100.0" prefWidth="120.0" text="Общий рейтинг" />
+                <TableColumn fx:id="personalRatingColumn" minWidth="120.0" prefWidth="130.0" text="Ваш рейтинг" />
+                <TableColumn fx:id="statusColumn" minWidth="120.0" prefWidth="140.0" text="Статус" />
+                <TableColumn fx:id="actionsColumn" minWidth="120.0" prefWidth="140.0" text="Действия" />
+            </columns>
+        </TableView>
+    </ScrollPane>
+</VBox>
