@@ -64,12 +64,46 @@
                     <!-- Статус -->
                     <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
                         <Label styleClass="form-label" text="Статус *"/>
-                        <ComboBox fx:id="statusComboBox" styleClass="form-combo">
+                        <ComboBox fx:id="statusComboBox" styleClass="form-combo" minWidth="180">
                             <items>
                                 <FXCollections fx:factory="observableArrayList">
                                     <String fx:value="PLANED"/>
                                     <String fx:value="IN_PROCESS"/>
                                     <String fx:value="FINISHED"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+                    <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Жанр *"/>
+                        <ComboBox fx:id="genreComboBox" styleClass="form-combo" minWidth="180">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="ACTION"/>
+                                    <String fx:value="COMEDY"/>
+                                    <String fx:value="DRAMA"/>
+                                    <String fx:value="ROMANCE"/>
+                                    <String fx:value="THRILLER"/>
+                                    <String fx:value="HORROR"/>
+                                    <String fx:value="SCI_FI"/>
+                                    <String fx:value="FANTASY"/>
+                                    <String fx:value="ADVENTURE"/>
+                                    <String fx:value="CRIME"/>
+                                    <String fx:value="MYSTERY"/>
+                                    <String fx:value="HISTORICAL"/>
+                                    <String fx:value="WESTERN"/>
+                                    <String fx:value="WAR"/>
+                                    <String fx:value="SPORTS"/>
+                                    <String fx:value="DOCUMENTARY"/>
+                                    <String fx:value="FAMILY"/>
+                                    <String fx:value="CHILDREN"/>
+                                    <String fx:value="MUSICAL"/>
+                                    <String fx:value="BIOGRAPHY"/>
+                                    <String fx:value="ANIME"/>
+                                    <String fx:value="NOIR"/>
+                                    <String fx:value="POLITICAL"/>
+                                    <String fx:value="SUPERHERO"/>
+                                    <String fx:value="ROMANTIC_COMEDY"/>
                                 </FXCollections>
                             </items>
                         </ComboBox>

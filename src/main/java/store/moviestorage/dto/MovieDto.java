@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import store.moviestorage.entity.Genre;
 import store.moviestorage.entity.Status;
 
 public class MovieDto {
@@ -14,14 +15,16 @@ public class MovieDto {
     private final SimpleDoubleProperty rating;
     private final SimpleIntegerProperty personalRating;
     private final SimpleObjectProperty<Status> status;
+    private final SimpleObjectProperty<Genre> genre;
 
-    public MovieDto(String title, String description, int releaseYear, double rating, int personalRating, Status status) {
+    public MovieDto(String title, String description, int releaseYear, double rating, int personalRating, Status status,  Genre genre) {
         this.title = new SimpleStringProperty(title);
         this.description = new SimpleStringProperty(description);
         this.releaseYear = new SimpleIntegerProperty(releaseYear);
         this.rating = new SimpleDoubleProperty(rating);
         this.personalRating = new SimpleIntegerProperty(personalRating);
         this.status = new SimpleObjectProperty<Status>(status);
+        this.genre = new SimpleObjectProperty<>(genre);
     }
 
     public String getTitle() {
@@ -64,5 +67,13 @@ public class MovieDto {
     }
     public void setStatus(Status status) {
         this.status.set(status);
+    }
+
+    public Genre getGenre() {
+        return genre.get();
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre.set(genre);
     }
 }

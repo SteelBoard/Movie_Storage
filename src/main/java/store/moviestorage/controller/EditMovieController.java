@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.springframework.stereotype.Component;
 import store.moviestorage.dto.MovieDto;
-import store.moviestorage.entity.MovieEntity;
+import store.moviestorage.entity.Genre;
 import store.moviestorage.entity.Status;
 import store.moviestorage.service.MovieService;
 
@@ -33,6 +33,7 @@ public class EditMovieController implements Initializable {
     @FXML private ComboBox<String> statusComboBox;
     @FXML private Button updateButton;
     @FXML private Button cancelButton;
+    @FXML private ComboBox<String> genreComboBox;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -58,6 +59,7 @@ public class EditMovieController implements Initializable {
         titleField.setText(movie.getTitle());
         descriptionField.setText(movie.getDescription());
         statusComboBox.setValue(movie.getStatus().toString());
+        genreComboBox.setValue(movie.getGenre().toString());
     }
 
     public void handleCancel(ActionEvent actionEvent) {
@@ -113,5 +115,6 @@ public class EditMovieController implements Initializable {
         movie.setRating(ratingSpinner.getValue());
         movie.setPersonalRating(personalRatingSpinner.getValue());
         movie.setStatus(Status.valueOf(statusComboBox.getValue()));
+        movie.setGenre(Genre.valueOf(genreComboBox.getValue()));
     }
 }

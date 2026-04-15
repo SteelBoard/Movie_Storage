@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import store.moviestorage.dto.MovieDto;
+import store.moviestorage.entity.Genre;
 import store.moviestorage.entity.Status;
 import store.moviestorage.service.MovieService;
 
@@ -25,6 +26,7 @@ public class AddMovieController implements Initializable {
     @FXML private Spinner<Double> ratingSpinner;
     @FXML private Spinner<Integer> personalRatingSpinner;
     @FXML private ComboBox<String> statusComboBox;
+    @FXML private ComboBox<String> genreComboBox;
 
     private final MovieService movieService;
 
@@ -47,6 +49,7 @@ public class AddMovieController implements Initializable {
         });
 
         statusComboBox.setValue(statusComboBox.getItems().getFirst());
+        genreComboBox.setValue(genreComboBox.getItems().getFirst());
     }
 
     public void handleSave(ActionEvent actionEvent) {
@@ -58,7 +61,8 @@ public class AddMovieController implements Initializable {
                     releaseYearSpinner.getValue(),
                     ratingSpinner.getValue(),
                     personalRatingSpinner.getValue(),
-                    Status.valueOf(statusComboBox.getValue())
+                    Status.valueOf(statusComboBox.getValue()),
+                    Genre.valueOf(genreComboBox.getValue())
             );
         }
         catch (NullPointerException e) {

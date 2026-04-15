@@ -13,6 +13,7 @@ public class MovieConverter {
         entity.setPersonalRating(movieDto.getPersonalRating());
         entity.setReleaseYear(movieDto.getReleaseYear());
         entity.setStatus(movieDto.getStatus());
+        entity.setGenre(movieDto.getGenre());
 
         return entity;
     }
@@ -24,7 +25,8 @@ public class MovieConverter {
                 movieEntity.getReleaseYear(),
                 movieEntity.getRating(),
                 movieEntity.getPersonalRating(),
-                movieEntity.getStatus()
+                movieEntity.getStatus(),
+                movieEntity.getGenre()
         );
     }
 }

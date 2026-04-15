@@ -16,6 +16,4 @@ import java.util.Optional;
 public interface MovieRepository extends JpaRepository<MovieEntity, Long> {
     Optional<MovieEntity> findByTitle(String title);
 
-    Page<MovieEntity> findByTitleContainingAndRatingAndPersonalRatingAndReleaseYearAndStatus(String title, Double rating, Double personalRating, Integer releaseYear, Status status, Pageable pageable);
-
 }

@@ -4,6 +4,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import org.controlsfx.control.RangeSlider?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="store.moviestorage.controller.MainController"
       stylesheets="@/styles/movie-storage.css" spacing="10" styleClass="main-window">
@@ -16,7 +19,7 @@
         <Button mnemonicParsing="false" onAction="#handleAddMovie"
                 styleClass="btn-primary" text="➕ Добавить фильм"/>
 
-        <TextField fx:id="searchField" onAction="#handleSearch"
+        <TextField fx:id="searchField"
                    promptText="🔍 Найти по названию..." styleClass="search-field"
                    HBox.hgrow="ALWAYS">
             <HBox.margin>
@@ -24,16 +27,57 @@
             </HBox.margin>
         </TextField>
 
-        <SplitMenuButton mnemonicParsing="false"
-                         styleClass="split-menu-button" text="🎛 Фильтры">
-            <items>
-                <MenuItem mnemonicParsing="false" text="Статус: Завершено"/>
-                <MenuItem mnemonicParsing="false" text="Год: 2020-2026"/>
-                <MenuItem mnemonicParsing="false" text="Рейтинг &gt; 8.0"/>
-                <SeparatorMenuItem/>
-                <MenuItem mnemonicParsing="false" onAction="#clearFilters" text="Очистить фильтры"/>
-            </items>
-        </SplitMenuButton>
+        <VBox spacing="5.0" styleClass="filter-group">
+            <!-- Диапазон годов -->
+            <VBox spacing="3.0">
+                <HBox spacing="5.0" alignment="CENTER_LEFT">
+                    <Label styleClass="filter-label" text="Годы:"/>
+                    <Label fx:id="yearRangeLabel" styleClass="range-label" text="1900–2026"/>
+                </HBox>
+                <RangeSlider fx:id="yearRangeSlider"
+                             min="1900" max="2026"
+                             lowValue="1900" highValue="2026"
+                             styleClass="filter-rangeslider"/>
+            </VBox>
+
+            <!-- Жанр -->
+            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                <Label styleClass="filter-label" text="Жанр:"/>
+                <ComboBox fx:id="genreComboBox" styleClass="filter-combo" minWidth="200"
+                          promptText="Все жанры">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Без фильтра"/>
+                            <String fx:value="ACTION"/>
+                            <String fx:value="COMEDY"/>
+                            <String fx:value="DRAMA"/>
+                            <String fx:value="ROMANCE"/>
+                            <String fx:value="THRILLER"/>
+                            <String fx:value="HORROR"/>
+                            <String fx:value="SCI_FI"/>
+                            <String fx:value="FANTASY"/>
+                            <String fx:value="ADVENTURE"/>
+                            <String fx:value="CRIME"/>
+                            <String fx:value="MYSTERY"/>
+                            <String fx:value="HISTORICAL"/>
+                            <String fx:value="WESTERN"/>
+                            <String fx:value="WAR"/>
+                            <String fx:value="SPORTS"/>
+                            <String fx:value="DOCUMENTARY"/>
+                            <String fx:value="FAMILY"/>
+                            <String fx:value="CHILDREN"/>
+                            <String fx:value="MUSICAL"/>
+                            <String fx:value="BIOGRAPHY"/>
+                            <String fx:value="ANIME"/>
+                            <String fx:value="NOIR"/>
+                            <String fx:value="POLITICAL"/>
+                            <String fx:value="SUPERHERO"/>
+                            <String fx:value="ROMANTIC_COMEDY"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+        </VBox>
 
         <Button mnemonicParsing="false" onAction="#handleExport"
                 styleClass="btn-export" text="📤 Экспорт TXT"/>
@@ -43,12 +87,13 @@
     <ScrollPane fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="table-scroll">
         <TableView fx:id="moviesTable" styleClass="movies-table">
             <columns>
-                <TableColumn fx:id="titleColumn" minWidth="250.0" prefWidth="300.0" text="Название" />
+                <TableColumn fx:id="titleColumn" minWidth="250.0" prefWidth="260.0" text="Название"/>
                 <TableColumn fx:id="yearColumn" minWidth="80.0" prefWidth="90.0" text="Год" />
                 <TableColumn fx:id="ratingColumn" minWidth="100.0" prefWidth="120.0" text="Общий рейтинг" />
                 <TableColumn fx:id="personalRatingColumn" minWidth="120.0" prefWidth="130.0" text="Ваш рейтинг" />
+                <TableColumn fx:id="genreColumn" minWidth="120.0" prefWidth="130.0" text="Жанр" />
                 <TableColumn fx:id="statusColumn" minWidth="120.0" prefWidth="140.0" text="Статус" />
-                <TableColumn fx:id="actionsColumn" minWidth="120.0" prefWidth="140.0" text="Действия" />
+                <TableColumn fx:id="actionsColumn" minWidth="120.0" prefWidth="200.0" text="Действия" />
             </columns>
         </TableView>
     </ScrollPane>

@@ -38,6 +38,7 @@ public class MovieServiceImpl implements MovieService {
         movieEntity.setPersonalRating(movieDto.getPersonalRating());
         movieEntity.setReleaseYear(movieDto.getReleaseYear());
         movieEntity.setStatus(movieDto.getStatus());
+        movieEntity.setGenre(movieDto.getGenre());
         movieRepository.save(movieEntity);
 
     }

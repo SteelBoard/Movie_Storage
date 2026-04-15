@@ -21,7 +21,8 @@ public class MovieEntity {
     private Double rating;
     @Column(name = "personal_rating")
     private Integer personalRating;
-    @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private Status status;
+    @Enumerated(EnumType.STRING)
+    private Genre genre;
 }
